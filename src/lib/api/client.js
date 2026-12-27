@@ -10,7 +10,6 @@ export class ApiError extends Error {
 }
 
 export async function apiFetch(path, { token, ...options } = {}) {
-  console.log("****************apiFetch called", `${API_BASE_PATH}${path}`, options, token);
   const response = await fetch(`${API_BASE_PATH}${path}`, {
     credentials: "include",
     ...options,

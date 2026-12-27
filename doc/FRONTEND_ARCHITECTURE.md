@@ -380,7 +380,7 @@ Found by reading the code and the backend it calls. The bugs have not been repro
 
 | # | Problem | Effect | Fix |
 |---|---|---|---|
-| 1 | [client.js:13](../src/lib/api/client.js#L13) logs all request options | Firebase ID tokens and signup passwords appear in the browser console | Remove it, and the user log in `utils/auth.js` |
+| 1 | **Fixed.** `apiFetch` logged all request options, and `utils/auth.js` logged the user | Firebase ID tokens and signup passwords appeared in the browser console | Both logs removed |
 | 2 | [select-role](../src/app/(protected)/select-role/page.jsx) always goes to `/dashboard` | New operators land on the driver screen, and new drivers skip `/signup` | Use `getPostAuthRoute(updatedUser)` |
 | 3 | Logout sets the cached profile to `null`, which stays fresh for 5 minutes | Logging in again in the same tab can show an empty profile; other cached data, such as operator stations, also survives | Call `queryClient.clear()` on logout |
 | 4 | The protected layout renders even if `/user/me` fails | An expired session shows error cards instead of the login page | Redirect on 401; show an error on 5xx |
